@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<!-- Редактор содержимого: добавьте #admin к адресу страницы (или Ctrl+Shift+A) -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-seo="title">NEURA — лендинги, боты и скрипты</title>
+<meta data-seo="desc" name="description" content="Лендинги, Telegram-боты, мини-аппы и небольшие скрипты. Срок 3–7 дней, связь через Telegram.">
+<meta property="og:type" content="website">
+<meta data-seo="ogt" property="og:title" content="NEURA — лендинги, боты и скрипты">
+<meta data-seo="ogd" property="og:description" content="Лендинги, Telegram-боты, мини-аппы и небольшие скрипты. Срок 3–7 дней, связь через Telegram.">
+<meta data-seo="ogi" property="og:image" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0b10'/%3E%3Crect x='7' y='7' width='18' height='18' rx='5.5' fill='none' stroke='%234facfe' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07070a; --fg:#fff;
+  --dim:rgba(255,255,255,.44);
+  --dim2:rgba(255,255,255,.62);
+  --line:rgba(255,255,255,.10);
+  --pad:clamp(20px,4vw,56px);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+#spacer{height:500vh}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+.bggrid{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:calc(100vw/8) calc(100vh/4);
+}
+.nogl body{background:
+  radial-gradient(ellipse 58% 52% at 64% 42%,rgba(86,116,200,.16),transparent 68%),#07070a}
+.nogl .hint{display:none}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 45%,transparent 20%,rgba(0,0,0,.72) 100%)}
+.ui{position:fixed;inset:0;z-index:5;pointer-events:none}
+
+/* ---------- шапка ---------- */
+.nav{position:absolute;top:0;left:0;right:0;height:66px;display:flex;align-items:center;
+  gap:clamp(14px,2.2vw,34px);padding:0 var(--pad);border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(7,7,10,.86),rgba(7,7,10,0));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;letter-spacing:-.02em}
+.brand i{width:22px;height:22px;border-radius:7px;
+  background:conic-gradient(from 210deg,#ff4d6d,#ffb347,#3ddc97,#4facfe,#a56bff,#ff4d6d)}
+.nav a{color:var(--dim);font-size:13px;text-decoration:none;transition:color .25s;white-space:nowrap}
+.nav a:hover{color:#fff}
+.nav .sp{flex:1}
+.btn{border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:9px 18px;
+  font-size:12px;letter-spacing:.06em;color:#fff;text-decoration:none;transition:.25s;white-space:nowrap}
+.btn:hover{background:#fff;color:#000;border-color:#fff}
+.btn.solid{background:#fff;color:#000;border-color:#fff}
+.btn.solid:hover{opacity:.85}
+
+/* ---------- боковая навигация ---------- */
+.rail{position:absolute;right:calc(var(--pad) - 6px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:flex-end;gap:14px;
+  font:10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2em;pointer-events:auto}
+.rail b{display:flex;align-items:center;gap:10px;font-weight:400;color:rgba(255,255,255,.26);
+  cursor:pointer;transition:color .4s}
+.rail b s{width:5px;height:5px;border-radius:50%;background:currentColor;text-decoration:none;transition:.4s}
+.rail b.on{color:#fff}
+.rail b.on s{box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+
+/* ---------- панель раздела ---------- */
+.panel{position:absolute;top:50%;width:min(430px,38vw);will-change:transform,opacity}
+.panel.l{left:var(--pad)}
+.panel.r{right:calc(var(--pad) + 118px)}
+.tag{font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.26em;color:rgba(255,255,255,.42);margin-bottom:16px}
+.h1{font-size:clamp(38px,5.6vw,72px);line-height:.96;font-weight:660;letter-spacing:-.04em}
+.h2{font-size:clamp(28px,3.4vw,46px);line-height:1.02;font-weight:640;letter-spacing:-.035em}
+.mark{display:inline-block;padding:0 12px;border:1px solid rgba(255,255,255,.32);border-radius:8px}
+.lead{margin-top:20px;font-size:15px;line-height:1.6;color:var(--dim2);max-width:400px}
+.row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;pointer-events:auto}
+
+.list{margin-top:26px;display:flex;flex-direction:column;gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list div{background:rgba(11,11,15,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:15px 18px;
+  display:flex;align-items:baseline;gap:14px}
+.list em{font:10px/1 ui-monospace,Menlo,monospace;font-style:normal;color:rgba(255,255,255,.34);letter-spacing:.12em}
+.list strong{font-size:14.5px;font-weight:560}
+.list span{font-size:12.5px;color:var(--dim);margin-left:auto;text-align:right}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips u{text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  font-size:12px;color:var(--dim2);background:rgba(255,255,255,.03)}
+
+.stats{display:flex;gap:30px;margin-top:30px}
+.stats div b{display:block;font-size:clamp(26px,3vw,38px);font-weight:660;letter-spacing:-.03em}
+.stats div span{font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+
+.price{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.price div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  background:rgba(11,11,15,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.price b{font-size:14.5px;font-weight:580;display:block}
+.price i{font-style:normal;font-size:12.5px;color:var(--dim);display:block;margin-top:4px}
+.price u{text-decoration:none;font-size:15px;font-weight:600;float:right;letter-spacing:-.02em}
+
+/* ---------- низ ---------- */
+.hint{position:absolute;left:var(--pad);top:92px;font:10px/1.8 ui-monospace,Menlo,monospace;
+  letter-spacing:.14em;color:rgba(255,255,255,.28)}
+.scr{position:absolute;right:var(--pad);bottom:30px;display:flex;align-items:center;gap:12px;
+  font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:rgba(255,255,255,.4)}
+.scr u{width:28px;height:28px;border:1px solid rgba(255,255,255,.2);border-radius:50%;
+  display:grid;place-items:center;text-decoration:none;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+.bar{position:absolute;left:0;bottom:0;height:2px;background:#fff;opacity:.8}
+.corner{position:absolute;width:20px;height:20px;border:1px solid rgba(255,255,255,.18)}
+.c1{top:88px;left:calc(var(--pad) - 14px);border-right:0;border-bottom:0}
+.c2{top:88px;right:calc(var(--pad) - 14px);border-left:0;border-bottom:0}
+.c3{bottom:26px;left:calc(var(--pad) - 14px);border-right:0;border-top:0}
+.c4{bottom:26px;right:calc(var(--pad) - 14px);border-left:0;border-top:0}
+
+.scrim{display:none;position:absolute;left:0;right:0;bottom:0;height:66vh;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(7,7,10,.5) 32%,rgba(7,7,10,.93) 72%)}
+/* ---------- редактор содержимого ---------- */
+#admin{position:fixed;top:0;right:0;bottom:0;width:min(390px,92vw);z-index:50;display:none;
+  background:#0a0a0e;border-left:1px solid rgba(255,255,255,.13);overflow-y:auto;
+  padding:18px 18px 24px;box-shadow:-24px 0 70px rgba(0,0,0,.65);
+  font-family:inherit;font-size:13px;color:#fff}
+#admin.on{display:block}
+#admin h3{font-size:15px;font-weight:620;letter-spacing:-.02em;margin-bottom:4px}
+#admin .ahint{font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.5;margin-bottom:14px}
+#admin .agrp{border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:13px;margin-bottom:11px}
+#admin .agrp h4{font:10px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;
+  color:rgba(255,255,255,.45);margin-bottom:11px}
+#admin .afld{display:block;margin-bottom:9px}
+#admin .afld i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.02em;
+  color:rgba(255,255,255,.42);margin-bottom:4px}
+#admin input,#admin textarea{width:100%;background:#15151b;color:#fff;
+  font-family:inherit;font-size:13px;line-height:1.45;
+  border:1px solid rgba(255,255,255,.14);border-radius:7px;padding:8px 10px;outline:none}
+#admin input:focus,#admin textarea:focus{border-color:rgba(255,255,255,.42)}
+#admin textarea{min-height:62px;resize:vertical}
+#admin .aitem{border:1px dashed rgba(255,255,255,.15);border-radius:9px;
+  padding:11px 11px 2px;margin-bottom:8px;position:relative}
+#admin .adel{position:absolute;top:7px;right:7px;width:21px;height:21px;border-radius:6px;
+  border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;
+  cursor:pointer;line-height:1;font-size:13px;padding:0}
+#admin .adel:hover{background:#fff;color:#000}
+#admin .aadd{width:100%;padding:8px;border-radius:8px;background:transparent;cursor:pointer;
+  border:1px dashed rgba(255,255,255,.26);color:rgba(255,255,255,.72);
+  font-family:inherit;font-size:12.5px}
+#admin .aadd:hover{border-color:#fff;color:#fff}
+#admin .abar{position:sticky;bottom:-24px;background:#0a0a0e;padding:12px 0 12px;
+  margin-top:6px;display:flex;gap:8px;border-top:1px solid rgba(255,255,255,.12)}
+#admin .abtn{flex:1;padding:10px;border-radius:8px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;
+  border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff}
+#admin .abtn.main{background:#fff;color:#000;border-color:#fff;font-weight:600}
+@media(max-width:1000px){
+  .scrim{display:block}
+  .nav a{display:none}
+  .hint,.corner{display:none}
+  .rail{gap:11px}
+  .rail b span{display:none}
+  .panel,.panel.l,.panel.r{left:var(--pad);right:var(--pad);width:auto;top:auto;bottom:92px}
+  .lead{max-width:none}
+  .stats{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="gl"></canvas>
+<div class="bggrid"></div>
+<div class="vig"></div>
+<div id="spacer"></div>
+
+<div class="ui">
+  <nav class="nav">
+    <div class="brand"><i></i><b id="brandName">NEURA</b></div>
+    <div id="navLinks" style="display:contents"></div>
+    <div class="sp"></div>
+    <a class="btn solid" href="#" data-go="4" id="navBtn">Написать</a>
+  </nav>
+
+  <div class="corner c1"></div><div class="corner c2"></div>
+  <div class="corner c3"></div><div class="corner c4"></div>
+
+  <div class="hint">ВЕДИТЕ КУРСОР — ОН СЛЕДИТ<br>ЛИСТАЙТЕ — РАЗДЕЛЫ ВЫЕЗЖАЮТ</div>
+
+  <div class="scrim"></div>
+
+  <div class="rail" id="rail"></div>
+
+  <!-- содержимое разделов подставляется из объекта CONTENT -->
+  <div class="panel l" data-i="0" data-side="-1"></div>
+  <div class="panel l" data-i="1" data-side="-1"></div>
+  <div class="panel r" data-i="2" data-side="1"></div>
+  <div class="panel l" data-i="3" data-side="-1"></div>
+  <div class="panel l" data-i="4" data-side="-1"></div>
+
+  <div class="scr"><span>SCROLL</span><u>↓</u></div>
+  <div class="bar" id="bar"></div>
+</div>
+
+<script>
+"use strict";
+/* ---------------- исходный текст файла (для экспорта) ----------------
+   Снимок делается до того, как скрипт что-либо меняет в DOM,
+   поэтому в нём лежит чистый шаблон страницы.                        */
+var cur=-1;
+const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+
+/* ---------------- содержимое сайта ----------------
+   Всё, что редактируется в админке, лежит здесь.
+   При экспорте этот блок целиком переписывается новыми значениями.  */
+/*CONTENT_START*/
+const CONTENT = {
+  "brand": "NEURA",
+  "tg": "username",
+  "seo": {
+    "title": "NEURA — лендинги, боты и скрипты",
+    "desc": "Лендинги, Telegram-боты, мини-аппы и небольшие скрипты. Срок 3–7 дней, связь через Telegram.",
+    "ogImage": ""
+  },
+  "navBtn": "Написать",
+  "nav": [
+    { "t": "Что делаю", "go": 1 },
+    { "t": "Как работаю", "go": 2 },
+    { "t": "Цены", "go": 3 }
+  ],
+  "rail": ["ГЛАВНАЯ", "ЧТО ДЕЛАЮ", "КАК РАБОТАЮ", "ЦЕНЫ", "КОНТАКТ"],
+  "hero": {
+    "tag": "01 — NEURA",
+    "t1": "Лендинги",
+    "t2": "и боты",
+    "lead": "Простые вещи, сделанные быстро: одностраничники, Telegram-боты, мини-аппы и небольшие скрипты.",
+    "btn1": "Написать в Telegram",
+    "btn2": "Что делаю",
+    "stats": [
+      { "v": "3–7", "l": "ДНЕЙ НА ПРОЕКТ" },
+      { "v": "0", "l": "СОЗВОНОВ И БРИФОВ" }
+    ]
+  },
+  "services": {
+    "tag": "02 — ЧТО ДЕЛАЮ",
+    "t1": "Четыре",
+    "t2": "вещи",
+    "items": [
+      { "t": "Лендинги", "d": "одна страница, адаптив" },
+      { "t": "Telegram-боты", "d": "заявки, оплата, рассылки" },
+      { "t": "Мини-аппы", "d": "интерфейс внутри Telegram" },
+      { "t": "Скрипты и софт", "d": "парсеры, автоматизация" }
+    ],
+    "note": "Не берусь за маркетплейсы, CRM и всё, что тянется дольше месяца."
+  },
+  "process": {
+    "tag": "03 — КАК РАБОТАЮ",
+    "t1": "Три",
+    "t2": "шага",
+    "items": [
+      { "t": "Пишете задачу", "d": "своими словами" },
+      { "t": "Называю цену и срок", "d": "до начала работы" },
+      { "t": "Делаю и отдаю", "d": "исходники ваши" }
+    ],
+    "note": "Без брифов на двадцать страниц, созвонов и менеджеров."
+  },
+  "prices": {
+    "tag": "04 — ЦЕНЫ",
+    "t1": "Сколько",
+    "t2": "это стоит",
+    "items": [
+      { "t": "Лендинг", "p": "от 15 000 ₽", "d": "Одна страница с анимациями. 3–5 дней." },
+      { "t": "Telegram-бот или мини-аппа", "p": "от 20 000 ₽", "d": "Заявки, оплата, админка. 5–7 дней." },
+      { "t": "Скрипт или автоматизация", "p": "от 5 000 ₽", "d": "Парсер, выгрузка, рутинная задача." }
+    ]
+  },
+  "contact": {
+    "tag": "05 — КОНТАКТ",
+    "t1": "Опишите",
+    "t2": "задачу",
+    "lead": "Отвечаю в течение дня. Если возьмусь — сразу назову цену и срок."
+  }
+};
+/*CONTENT_END*/
+
+/* ---------------- отрисовка содержимого ---------------- */
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=n=>String(n+1).padStart(2,'0');
+const tgName=()=>String(CONTENT.tg||'').replace(/^@/,'');
+const P=(i,html)=>document.querySelector('.panel[data-i="'+i+'"]').innerHTML=html;
+const head2=(o)=>`<div class="tag">${esc(o.tag)}</div>
+  <div class="h2">${esc(o.t1)}<br><span class="mark">${esc(o.t2)}</span></div>`;
+
+let railItems=[];
+function render(){
+  const S=CONTENT.seo||(CONTENT.seo={title:'',desc:'',ogImage:''});
+  document.title=S.title||CONTENT.brand;
+  const setMeta=(k,v)=>{const m=document.querySelector('[data-seo="'+k+'"]');
+    if(m&&m.tagName==='META')m.setAttribute('content',v||'');};
+  setMeta('desc',S.desc);setMeta('ogt',S.title);setMeta('ogd',S.desc);setMeta('ogi',S.ogImage);
+
+  document.getElementById('brandName').textContent=CONTENT.brand;
+  document.getElementById('navBtn').textContent=CONTENT.navBtn;
+  document.getElementById('navLinks').innerHTML=
+    CONTENT.nav.map(n=>`<a href="#" data-go="${n.go|0}">${esc(n.t)}</a>`).join('');
+
+  const rail=document.getElementById('rail');
+  rail.innerHTML=CONTENT.rail.map(t=>`<b><span>${esc(t)}</span><s></s></b>`).join('');
+  railItems=[...rail.children];
+  railItems.forEach((el,i)=>el.onclick=()=>goTo(i));
+  cur=-1;
+
+  const H=CONTENT.hero;
+  P(0,`<div class="tag">${esc(H.tag)}</div>
+    <div class="h1">${esc(H.t1)}<br><span class="mark">${esc(H.t2)}</span></div>
+    <div class="lead">${esc(H.lead)}</div>
+    <div class="row">
+      <a class="btn solid" href="#" data-go="4">${esc(H.btn1)}</a>
+      <a class="btn" href="#" data-go="1">${esc(H.btn2)}</a>
+    </div>
+    <div class="stats">${H.stats.map(s=>
+      `<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`);
+
+  for(const [i,o] of [[1,CONTENT.services],[2,CONTENT.process]])
+    P(i,`${head2(o)}
+      <div class="list">${o.items.map((it,n)=>
+        `<div><em>${num(n)}</em><strong>${esc(it.t)}</strong><span>${esc(it.d)}</span></div>`).join('')}</div>
+      ${o.note?`<div class="lead">${esc(o.note)}</div>`:''}`);
+
+  const R=CONTENT.prices;
+  P(3,`${head2(R)}
+    <div class="price">${R.items.map(it=>
+      `<div><u>${esc(it.p)}</u><b>${esc(it.t)}</b><i>${esc(it.d)}</i></div>`).join('')}</div>`);
+
+  const C=CONTENT.contact;
+  P(4,`<div class="tag">${esc(C.tag)}</div>
+    <div class="h1">${esc(C.t1)}<br><span class="mark">${esc(C.t2)}</span></div>
+    <div class="lead">${esc(C.lead)}</div>
+    <div class="row"><a class="btn solid" href="https://t.me/${esc(tgName())}"
+      target="_blank" rel="noopener">Telegram — @${esc(tgName())}</a></div>`);
+}
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]'); if(!a)return;
+  e.preventDefault(); goTo(+a.dataset.go);
+});
+
+/* ---------------- редактор ---------------- */
+let adminEl=null,dirty=false;
+
+function afld(host,label,obj,key,area){
+  const w=document.createElement('label');w.className='afld';
+  const i=document.createElement('i');i.textContent=label;w.appendChild(i);
+  const el=document.createElement(area?'textarea':'input');
+  el.value=obj[key]!=null?obj[key]:'';
+  el.addEventListener('input',()=>{obj[key]=el.value;dirty=true;render();});
+  w.appendChild(el);host.appendChild(w);
+}
+function agrp(title){
+  const d=document.createElement('div');d.className='agrp';
+  const h=document.createElement('h4');h.textContent=title;d.appendChild(h);
+  adminEl.appendChild(d);return d;
+}
+function alist(host,arr,fields,blank){
+  arr.forEach((it,i)=>{
+    const box=document.createElement('div');box.className='aitem';
+    const del=document.createElement('button');
+    del.className='adel';del.textContent='×';del.title='Удалить';
+    del.onclick=()=>{arr.splice(i,1);dirty=true;render();buildAdmin();};
+    box.appendChild(del);
+    fields.forEach(f=>afld(box,f[1],it,f[0],f[2]));
+    host.appendChild(box);
+  });
+  const add=document.createElement('button');
+  add.className='aadd';add.textContent='+ Добавить';
+  add.onclick=()=>{arr.push(JSON.parse(JSON.stringify(blank)));dirty=true;render();buildAdmin();};
+  host.appendChild(add);
+}
+
+function buildAdmin(){
+  if(!adminEl){adminEl=document.createElement('div');adminEl.id='admin';
+    document.body.appendChild(adminEl);}
+  adminEl.innerHTML='<h3>Редактор содержимого</h3>'+
+    '<div class="ahint">Меняйте поля — страница обновляется сразу. ' +
+    'Когда всё готово, нажмите «Скачать сайт»: получите index.html с вашими текстами. ' +
+    'Открыть редактор снова — добавить #admin к адресу или Ctrl+Shift+A.</div>';
+
+  let g=agrp('ОБЩЕЕ');
+  afld(g,'Название',CONTENT,'brand');
+  afld(g,'Telegram, без @',CONTENT,'tg');
+  afld(g,'Кнопка в шапке',CONTENT,'navBtn');
+
+  g=agrp('ДЛЯ ПОИСКОВИКОВ И ССЫЛОК');
+  afld(g,'Заголовок вкладки',CONTENT.seo,'title');
+  afld(g,'Описание для поиска и превью в Telegram',CONTENT.seo,'desc',1);
+  afld(g,'Ссылка на картинку превью (необязательно)',CONTENT.seo,'ogImage');
+  g=agrp('ССЫЛКИ В ШАПКЕ');
+  CONTENT.nav.forEach((n,i)=>afld(g,'Ссылка в шапке '+(i+1),n,'t'));
+
+  g=agrp('ГЛАВНЫЙ ЭКРАН');
+  afld(g,'Надзаголовок',CONTENT.hero,'tag');
+  afld(g,'Заголовок, 1-я строка',CONTENT.hero,'t1');
+  afld(g,'Заголовок, 2-я строка (в рамке)',CONTENT.hero,'t2');
+  afld(g,'Описание',CONTENT.hero,'lead',1);
+  afld(g,'Кнопка 1',CONTENT.hero,'btn1');
+  afld(g,'Кнопка 2',CONTENT.hero,'btn2');
+  alist(g,CONTENT.hero.stats,[['v','Цифра'],['l','Подпись']],{v:'0',l:'ПОДПИСЬ'});
+
+  for(const [title,o] of [['ЧТО ДЕЛАЮ',CONTENT.services],['КАК РАБОТАЮ',CONTENT.process]]){
+    g=agrp(title);
+    afld(g,'Надзаголовок',o,'tag');
+    afld(g,'Заголовок, 1-я строка',o,'t1');
+    afld(g,'Заголовок, 2-я строка (в рамке)',o,'t2');
+    alist(g,o.items,[['t','Название'],['d','Подпись справа']],{t:'Новый пункт',d:''});
+    afld(g,'Примечание под списком',o,'note',1);
+  }
+
+  g=agrp('ЦЕНЫ');
+  afld(g,'Надзаголовок',CONTENT.prices,'tag');
+  afld(g,'Заголовок, 1-я строка',CONTENT.prices,'t1');
+  afld(g,'Заголовок, 2-я строка (в рамке)',CONTENT.prices,'t2');
+  alist(g,CONTENT.prices.items,
+    [['t','Название'],['p','Цена'],['d','Описание',1]],
+    {t:'Новая услуга',p:'от 0 ₽',d:''});
+
+  g=agrp('КОНТАКТ');
+  afld(g,'Надзаголовок',CONTENT.contact,'tag');
+  afld(g,'Заголовок, 1-я строка',CONTENT.contact,'t1');
+  afld(g,'Заголовок, 2-я строка (в рамке)',CONTENT.contact,'t2');
+  afld(g,'Описание',CONTENT.contact,'lead',1);
+
+  g=agrp('МЕНЮ СПРАВА');
+  CONTENT.rail.forEach((t,i)=>afld(g,'Раздел '+(i+1),CONTENT.rail,i));
+
+  const bar=document.createElement('div');bar.className='abar';
+  const dl=document.createElement('button');
+  dl.className='abtn main';dl.textContent='Скачать сайт';dl.onclick=exportSite;
+  const cl=document.createElement('button');
+  cl.className='abtn';cl.textContent='Закрыть';cl.onclick=()=>toggleAdmin(false);
+  bar.appendChild(dl);bar.appendChild(cl);adminEl.appendChild(bar);
+}
+
+function toggleAdmin(v){
+  if(!adminEl)buildAdmin();
+  adminEl.classList.toggle('on',v==null?!adminEl.classList.contains('on'):!!v);
+}
+
+/* Экспорт: подставляем текущий CONTENT в исходный текст страницы */
+function exportSite(){
+  const json=JSON.stringify(CONTENT,null,2);
+  let out=PRISTINE.replace(/\/\*CONTENT_START\*\/[\s\S]*?\/\*CONTENT_END\*\//,
+    ()=>'/*CONTENT_START*/\nconst CONTENT = '+json+';\n/*CONTENT_END*/');
+  if(out===PRISTINE){alert('Не удалось найти блок CONTENT в файле.');return;}
+  // мета-теги правим прямо в разметке: Telegram и поисковики читают HTML, а не JS
+  const at=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  const S=CONTENT.seo||{};
+  out=out.replace(/(<title data-seo="title">)[\s\S]*?(<\/title>)/,
+    (m,a,b)=>a+at(S.title||CONTENT.brand)+b);
+  for(const [k,v] of [['desc',S.desc],['ogt',S.title],['ogd',S.desc],['ogi',S.ogImage]])
+    out=out.replace(new RegExp('(<meta data-seo="'+k+'"[^>]*content=")[^"]*(")'),
+      (m,a,b)=>a+at(v)+b);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([out],{type:'text/html;charset=utf-8'}));
+  a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  dirty=false;
+}
+
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.shiftKey&&e.code==='KeyA'){e.preventDefault();toggleAdmin();}});
+addEventListener('hashchange',()=>{if(location.hash==='#admin')toggleAdmin(true);});
+
+render();
+if(location.hash==='#admin')toggleAdmin(true);
+
+/* =====================================================================
+   Мини-3D-движок на голом WebGL. Без зависимостей, работает офлайн.
+   ===================================================================== */
+
+/* ---------------- math ---------------- */
+const M4={
+ ident:()=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),
+ mul(a,b){const r=new Float32Array(16);
+  for(let c=0;c<4;c++){const b0=b[c*4],b1=b[c*4+1],b2=b[c*4+2],b3=b[c*4+3];
+   r[c*4]=a[0]*b0+a[4]*b1+a[8]*b2+a[12]*b3;
+   r[c*4+1]=a[1]*b0+a[5]*b1+a[9]*b2+a[13]*b3;
+   r[c*4+2]=a[2]*b0+a[6]*b1+a[10]*b2+a[14]*b3;
+   r[c*4+3]=a[3]*b0+a[7]*b1+a[11]*b2+a[15]*b3;}
+  return r;},
+ perspective(f_,a,n,f){const t=1/Math.tan(f_/2),nf=1/(n-f);
+  return new Float32Array([t/a,0,0,0, 0,t,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]);},
+ lookAt(e,c,up){
+  let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];let l=Math.hypot(zx,zy,zz)||1;zx/=l;zy/=l;zz/=l;
+  let xx=up[1]*zz-up[2]*zy,xy=up[2]*zx-up[0]*zz,xz=up[0]*zy-up[1]*zx;
+  l=Math.hypot(xx,xy,xz)||1;xx/=l;xy/=l;xz/=l;
+  const yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;
+  return new Float32Array([xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+   -(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]);},
+ compose(p,r,s){ // T * Ry * Rx * Rz * S
+  const cx=Math.cos(r[0]),sx=Math.sin(r[0]),cy=Math.cos(r[1]),sy=Math.sin(r[1]),
+        cz=Math.cos(r[2]),sz=Math.sin(r[2]);
+  return new Float32Array([
+   (cy*cz+sy*sx*sz)*s[0],(cx*sz)*s[0],(-sy*cz+cy*sx*sz)*s[0],0,
+   (-cy*sz+sy*sx*cz)*s[1],(cx*cz)*s[1],(sy*sz+cy*sx*cz)*s[1],0,
+   (sy*cx)*s[2],(-sx)*s[2],(cy*cx)*s[2],0,
+   p[0],p[1],p[2],1]);},
+ invert(m){const a=m,o=new Float32Array(16);
+  const a00=a[0],a01=a[1],a02=a[2],a03=a[3],a10=a[4],a11=a[5],a12=a[6],a13=a[7],
+        a20=a[8],a21=a[9],a22=a[10],a23=a[11],a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+  const b00=a00*a11-a01*a10,b01=a00*a12-a02*a10,b02=a00*a13-a03*a10,b03=a01*a12-a02*a11,
+        b04=a01*a13-a03*a11,b05=a02*a13-a03*a12,b06=a20*a31-a21*a30,b07=a20*a32-a22*a30,
+        b08=a20*a33-a23*a30,b09=a21*a32-a22*a31,b10=a21*a33-a23*a31,b11=a22*a33-a23*a32;
+  let d=b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06; if(!d)return M4.ident(); d=1/d;
+  o[0]=(a11*b11-a12*b10+a13*b09)*d;o[1]=(a02*b10-a01*b11-a03*b09)*d;
+  o[2]=(a31*b05-a32*b04+a33*b03)*d;o[3]=(a22*b04-a21*b05-a23*b03)*d;
+  o[4]=(a12*b08-a10*b11-a13*b07)*d;o[5]=(a00*b11-a02*b08+a03*b07)*d;
+  o[6]=(a32*b02-a30*b05-a33*b01)*d;o[7]=(a20*b05-a22*b02+a23*b01)*d;
+  o[8]=(a10*b10-a11*b08+a13*b06)*d;o[9]=(a01*b08-a00*b10-a03*b06)*d;
+  o[10]=(a30*b04-a31*b02+a33*b00)*d;o[11]=(a21*b02-a20*b04-a23*b00)*d;
+  o[12]=(a11*b07-a10*b09-a12*b06)*d;o[13]=(a00*b09-a01*b07+a02*b06)*d;
+  o[14]=(a31*b01-a30*b03-a32*b00)*d;o[15]=(a20*b03-a21*b01+a22*b00)*d;
+  return o;},
+ xform(m,v){return [m[0]*v[0]+m[4]*v[1]+m[8]*v[2]+m[12],
+                    m[1]*v[0]+m[5]*v[1]+m[9]*v[2]+m[13],
+                    m[2]*v[0]+m[6]*v[1]+m[10]*v[2]+m[14]];},
+ nrm(m){const i=M4.invert(m);return new Float32Array([i[0],i[4],i[8],i[1],i[5],i[9],i[2],i[6],i[10]]);}
+};
+const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, smooth=t=>t*t*(3-2*t);
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+/* ---------------- geometry ---------------- */
+function roundedBox(w,h,d,r,seg){
+  const hx=w/2,hy=h/2,hz=d/2; r=Math.min(r,hx*.999,hy*.999,hz*.999);
+  const ix=hx-r,iy=hy-r,iz=hz-r,pos=[],nor=[],idx=[];
+  const F=[[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,-1]],
+           [[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[0,0,-1],[1,0,0]],
+           [[0,0,1],[0,1,0],[-1,0,0]],[[0,0,-1],[0,1,0],[1,0,0]]];
+  for(const [n,u,v] of F){
+    const base=pos.length/3;
+    for(let j=0;j<=seg;j++)for(let i=0;i<=seg;i++){
+      const a=(i/seg)*2-1,b=(j/seg)*2-1;
+      const X=(n[0]+u[0]*b+v[0]*a)*hx,Y=(n[1]+u[1]*b+v[1]*a)*hy,Z=(n[2]+u[2]*b+v[2]*a)*hz;
+      const cx=clamp(X,-ix,ix),cy=clamp(Y,-iy,iy),cz=clamp(Z,-iz,iz);
+      let dx=X-cx,dy=Y-cy,dz=Z-cz,L=Math.hypot(dx,dy,dz)||1; dx/=L;dy/=L;dz/=L;
+      pos.push(cx+dx*r,cy+dy*r,cz+dz*r); nor.push(dx,dy,dz);
+    }
+    for(let j=0;j<seg;j++)for(let i=0;i<seg;i++){
+      const a=base+j*(seg+1)+i,b=a+1,c=a+seg+1,e=c+1; idx.push(a,c,b,b,c,e);
+    }
+  }
+  return {pos:new Float32Array(pos),nor:new Float32Array(nor),idx:new Uint16Array(idx)};
+}
+function rrOutline(w,h,r,per=10){
+  const hx=w/2-r,hy=h/2-r,p=[];
+  for(const [cx,cy,a0] of [[hx,hy,0],[-hx,hy,Math.PI/2],[-hx,-hy,Math.PI],[hx,-hy,Math.PI*1.5]])
+    for(let i=0;i<=per;i++){const a=a0+(i/per)*(Math.PI/2);p.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);}
+  return p;
+}
+function rrPlane(w,h,r){
+  const o=rrOutline(w,h,r),pos=[0,0,0],nor=[0,0,1],idx=[];
+  for(const p of o){pos.push(p[0],p[1],0);nor.push(0,0,1);}
+  for(let i=1;i<o.length;i++)idx.push(0,i,i+1); idx.push(0,o.length,1);
+  return {pos:new Float32Array(pos),nor:new Float32Array(nor),idx:new Uint16Array(idx)};
+}
+function rrRing(w,h,r,t){
+  const A=rrOutline(w,h,r),B=rrOutline(w-t*2,h-t*2,Math.max(r-t,.01)),pos=[],nor=[],idx=[];
+  for(let i=0;i<A.length;i++){pos.push(A[i][0],A[i][1],0);nor.push(0,0,1);
+                              pos.push(B[i][0],B[i][1],0);nor.push(0,0,1);}
+  for(let i=0;i<A.length;i++){const a=i*2,b=a+1,c=((i+1)%A.length)*2,d=c+1;idx.push(a,c,b,b,c,d);}
+  return {pos:new Float32Array(pos),nor:new Float32Array(nor),idx:new Uint16Array(idx)};
+}
+function disc(r,seg=32){
+  const pos=[0,0,0],nor=[0,0,1],idx=[];
+  for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2;pos.push(Math.cos(a)*r,Math.sin(a)*r,0);nor.push(0,0,1);}
+  for(let i=1;i<=seg;i++)idx.push(0,i,i+1);
+  return {pos:new Float32Array(pos),nor:new Float32Array(nor),idx:new Uint16Array(idx)};
+}
+function ground(s){
+  return {pos:new Float32Array([-s,0,-s,s,0,-s,s,0,s,-s,0,s]),
+          nor:new Float32Array([0,1,0,0,1,0,0,1,0,0,1,0]),
+          idx:new Uint16Array([0,2,1,0,3,2])};
+}
+
+/* ---------------- GL ---------------- */
+const cv=document.getElementById('gl');
+let gl=null;
+try{
+  gl=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'})
+   ||cv.getContext('experimental-webgl',{antialias:true});
+}catch(err){gl=null;}
+const HAS_GL=!!gl;
+if(!HAS_GL){
+  // WebGL недоступен: прячем холст, включаем статичный фон,
+  // а вместо контекста подставляем заглушку — вся остальная логика
+  // (выезд разделов, меню, прокрутка) продолжает работать
+  cv.style.display='none';
+  document.documentElement.classList.add('nogl');
+  gl=new Proxy({},{get:()=>()=>({})});
+}
+const VS=`attribute vec3 aPos;attribute vec3 aNor;uniform mat4 uM,uV,uP;uniform mat3 uN;
+varying vec3 vN,vW,vL;
+void main(){vec4 w=uM*vec4(aPos,1.);vW=w.xyz;vN=normalize(uN*aNor);vL=aPos;gl_Position=uP*uV*w;}`;
+const FS=`precision highp float;varying vec3 vN,vW,vL;
+uniform vec3 uCam,uColor,uEmis;uniform float uSpec,uShine,uMode,uAlpha,uFres;
+vec3 hue(float h){vec3 k=fract(vec3(h)+vec3(0.,2./3.,1./3.));return clamp(abs(k*6.-3.)-1.,0.,1.);}
+void main(){
+  if(uMode>3.5){                       // подсветка сцены под роботом
+    float d=length(vec2(vL.x,vL.z))/3.2;
+    float a=pow(max(0.,1.-d),3.0);
+    gl_FragColor=vec4(uColor*a,a*uAlpha); return;}
+  if(uMode>2.5){                       // мягкая тень
+    float d=length(vec2(vL.x,vL.z*1.3))/2.4;
+    gl_FragColor=vec4(0.,0.,0.,pow(max(0.,1.-d),2.2)*uAlpha); return;}
+  if(uMode>1.5){                       // радужная рамка
+    float h=atan(vL.y,vL.x)/6.2831853+0.5;
+    vec3 c=mix(hue(h+0.07),vec3(1.),0.10);
+    gl_FragColor=vec4(c*uSpec,uAlpha); return;}
+  vec3 N=normalize(vN),V=normalize(uCam-vW),base=uColor,col=vec3(0.);
+  float hemi=N.y*0.5+0.5;
+  col+=base*mix(vec3(.010,.012,.020),vec3(.118,.130,.185),hemi);
+  vec3 L1=normalize(vec3(.55,.80,.72));float d1=max(dot(N,L1),0.);
+  col+=base*vec3(1.,.97,.93)*d1*.90;
+  col+=vec3(1.,.98,.96)*pow(max(dot(N,normalize(L1+V)),0.),uShine)*uSpec*d1;
+  vec3 L2=normalize(vec3(-.92,.12,.36));
+  col+=base*vec3(.28,.44,.85)*max(dot(N,L2),0.)*.34;
+  vec3 L3=normalize(vec3(-.32,.28,-.94));
+  col+=base*vec3(.82,.88,1.08)*pow(max(dot(N,L3),0.),1.5)*.88;
+  // отражение студийного окружения вдоль вектора отражения:
+  // именно оно даёт объём, которого не хватало плоскому Blinn-Phong
+  vec3 R=reflect(-V,N);
+  float ry=clamp(R.y,-1.,1.);
+  float sharp=uShine*.35+6.;
+  vec3 envc=mix(vec3(.018,.020,.028),vec3(.13,.145,.20),smoothstep(-.45,.8,ry));
+  envc+=vec3(1.,.97,.93)*pow(max(dot(R,L1),0.),sharp)*.85;
+  envc+=vec3(.30,.46,.88)*pow(max(dot(R,L2),0.),sharp*.4)*.28;
+  envc+=vec3(.55,.60,.74)*exp(-pow((ry-.18)/.22,2.))*.28;
+  col+=envc*uFres*(.20+.60*pow(1.-max(dot(N,V),0.),4.));
+  col+=vec3(.48,.60,.92)*pow(1.-max(dot(N,V),0.),3.)*uFres;
+  col+=uEmis;
+  col=col/(col+vec3(1.));
+  gl_FragColor=vec4(pow(col,vec3(1./2.2)),uAlpha);}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
+const prog=gl.createProgram();
+gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);gl.useProgram(prog);
+const A={p:gl.getAttribLocation(prog,'aPos'),n:gl.getAttribLocation(prog,'aNor')};
+const U={};['uM','uV','uP','uN','uCam','uColor','uEmis','uSpec','uShine','uMode','uAlpha','uFres']
+ .forEach(k=>U[k]=gl.getUniformLocation(prog,k));
+function up(g){
+  const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);
+  const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,g.nor,gl.STATIC_DRAW);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,g.idx,gl.STATIC_DRAW);
+  return{vb,nb,ib,n:g.idx.length};
+}
+
+/* ---------------- граф сцены ---------------- */
+function node(par,p=[0,0,0],r=[0,0,0],s=[1,1,1]){
+  const n={p:p.slice(),r:r.slice(),s:s.slice(),par,ch:[],world:M4.ident(),d:[]};
+  if(par)par.ch.push(n); return n;
+}
+function mesh(par,geo,mat,p,r,s){const n=node(par,p,r,s);n.d.push({b:up(geo),m:mat});return n;}
+function world(n,pm){n.world=pm?M4.mul(pm,M4.compose(n.p,n.r,n.s)):M4.compose(n.p,n.r,n.s);
+  for(const c of n.ch)world(c,n.world);}
+
+/* ---------------- материалы ---------------- */
+// mode: 0 обычный, 2 радуга, 3 тень, 4 подсветка сцены
+const M={
+ shell :{c:[.70,.71,.77],spec:.98,shine:64,mode:0,fres:.34,a:1},
+ shell2:{c:[.465,.475,.535],spec:.84,shine:52,mode:0,fres:.33,a:1},
+ dark  :{c:[.070,.075,.095],spec:.75,shine:90,mode:0,fres:.42,a:1},
+ dark2 :{c:[.098,.102,.125],spec:.72,shine:70,mode:0,fres:.40,a:1},
+ screen:{c:[.014,.016,.026],spec:1.2,shine:210,mode:0,fres:.24,a:1},
+ eye   :{c:[0,0,0],spec:0,shine:1,mode:0,fres:0,a:1,e:[5.6,5.7,6.0]},
+ rgbR  :{c:[0,0,0],spec:0,shine:1,mode:0,fres:0,a:1,e:[3.6,.5,.7]},
+ rgbG  :{c:[0,0,0],spec:0,shine:1,mode:0,fres:0,a:1,e:[.6,3.4,1.5]},
+ rgbB  :{c:[0,0,0],spec:0,shine:1,mode:0,fres:0,a:1,e:[.8,1.6,3.8]},
+ rain  :{c:[0,0,0],spec:1.10,shine:1,mode:2,fres:0,a:1},
+ glowA :{c:[0,0,0],spec:0.55,shine:1,mode:2,fres:0,a:.55,add:1},
+ glowB :{c:[0,0,0],spec:0.28,shine:1,mode:2,fres:0,a:.30,add:1},
+ stage :{c:[.16,.24,.45],spec:0,shine:1,mode:4,fres:0,a:.85,add:1},
+ shadow:{c:[0,0,0],spec:0,shine:1,mode:3,fres:0,a:.75}
+};
+
+/* ---------------- робот ---------------- */
+const SEG=10;
+const root=node(null,[0,0,0]);
+
+mesh(root,ground(3.4),M.stage,[0,0.004,0]);          // световое пятно сцены
+mesh(root,ground(2.4),M.shadow,[0,0.012,0]);          // мягкая тень
+
+// подиум
+mesh(root,roundedBox(1.85,0.14,1.38,.05,4),M.dark ,[0,0.07,0]);
+mesh(root,roundedBox(1.58,0.07,1.14,.03,3),M.dark2,[0,0.16,0]);
+// ноги и таз
+mesh(root,roundedBox(0.40,0.46,0.40,.18,SEG),M.shell2,[-0.31,0.42,0]);
+mesh(root,roundedBox(0.40,0.46,0.40,.18,SEG),M.shell2,[ 0.31,0.42,0]);
+mesh(root,roundedBox(1.02,0.30,0.70,.14,SEG),M.dark2 ,[0,0.76,0]);
+
+// ---- торс (узел поворота) ----
+const torso=node(root,[0,0.86,0]);
+mesh(torso,roundedBox(1.30,1.16,0.86,.30,SEG),M.shell,[0,0.56,0]);
+mesh(torso,roundedBox(1.33,0.24,0.89,.10,SEG),M.dark ,[0,0.34,0]);   // «пояс»
+for(const s of [-1,1]){
+  mesh(torso,roundedBox(0.36,0.36,0.40,.17,SEG),M.dark2 ,[s*0.75,0.90,0]);            // плечо
+  mesh(torso,roundedBox(0.28,0.88,0.28,.14,SEG),M.shell2,[s*0.80,0.46,0],[0,0,s*.04]);// рука
+  mesh(torso,roundedBox(0.26,0.30,0.27,.13,SEG),M.dark2 ,[s*0.83,0.02,0]);            // кисть
+}
+mesh(torso,disc(.032),M.rgbR,[-0.13,0.34,0.452]);
+mesh(torso,disc(.032),M.rgbG,[ 0.00,0.34,0.452]);
+mesh(torso,disc(.032),M.rgbB,[ 0.13,0.34,0.452]);
+
+// ---- шея и голова ----
+const neck=node(torso,[0,1.16,0]);
+mesh(neck,roundedBox(0.46,0.26,0.42,.13,SEG),M.dark,[0,0.02,0]);
+const head=node(neck,[0,0.14,0]);
+const HY=0.70;                                        // центр головы в её системе
+mesh(head,roundedBox(1.46,1.38,0.86,.32,SEG),M.shell,[0,HY,0]);
+for(const s of [-1,1]) mesh(head,roundedBox(0.13,0.36,0.34,.06,SEG),M.dark,[s*0.74,HY,0]);
+mesh(head,rrPlane(1.16,1.08,.24),M.screen,[0,HY,0.442]);
+mesh(head,rrRing(1.36,1.28,.30,.072),M.glowB,[0,HY,0.452],[0,0,0],[1.12,1.13,1]);
+mesh(head,rrRing(1.36,1.28,.30,.072),M.glowA,[0,HY,0.452],[0,0,0],[1.05,1.06,1]);
+mesh(head,rrRing(1.36,1.28,.30,.072),M.rain ,[0,HY,0.454]);
+const eL=mesh(head,disc(.086),M.eye,[-0.195,HY+0.02,0.462]);
+const eR=mesh(head,disc(.086),M.eye,[ 0.195,HY+0.02,0.462]);
+
+/* ---------------- камера по разделам ----------------
+   az — азимут, el — подъём, dist — дистанция,
+   ty — высота точки взгляда, pan — сдвиг (>0 → робот уезжает влево) */
+const SHOTS=[
+ {az: 0.00,el: 0.02,dist:8.6,ty:1.95,pan: 0.00},  // 0 главная — по центру
+ {az: 0.60,el: 0.14,dist:8.0,ty:2.00,pan:-1.30},  // 1 что делаю — робот справа
+ {az:-0.58,el: 0.04,dist:7.9,ty:1.95,pan: 1.30},  // 2 как работаю — робот слева
+ {az: 0.98,el:-0.08,dist:8.2,ty:1.90,pan:-1.30},  // 3 цены — робот справа
+ {az: 0.10,el: 0.09,dist:6.6,ty:2.45,pan: 0.00}   // 4 контакт — крупно по центру
+];
+const N=SHOTS.length;
+
+/* ---------------- UI ---------------- */
+const bar=document.getElementById('bar');
+const panels=[...document.querySelectorAll('.panel')].map(el=>({
+  el, i:+el.dataset.i, side:+el.dataset.side, vis:-1
+}));
+const SMOOTH_OK=(()=>{try{return 'scrollBehavior' in document.documentElement.style;}
+  catch(e){return false;}})();
+function goTo(i){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const top=max*(i/(N-1));
+  if(SMOOTH_OK)scrollTo({top,behavior:'smooth'});
+  else scrollTo(0,top);          // фолбэк для старых Safari
+}
+
+/* ---------------- ввод ---------------- */
+const ms={x:0,y:0,tx:0,ty:0,moved:false};
+function setM(cx,cy){ms.tx=(cx/innerWidth)*2-1;ms.ty=-((cy/innerHeight)*2-1);ms.moved=true;}
+addEventListener('mousemove',e=>setM(e.clientX,e.clientY),{passive:true});
+addEventListener('pointermove',e=>setM(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];if(t)setM(t.clientX,t.clientY);},{passive:true});
+
+let sp=0,st=0;
+function readScroll(){const m=document.documentElement.scrollHeight-innerHeight;
+  st=m>0?clamp(scrollY/m,0,1):0;}
+addEventListener('scroll',readScroll,{passive:true});
+
+let W=0,Hh=0,narrow=false;
+function resize(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  W=cv.clientWidth||innerWidth;Hh=cv.clientHeight||innerHeight;narrow=innerWidth<1000;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);
+  gl.viewport(0,0,cv.width,cv.height);
+}
+addEventListener('resize',()=>{resize();readScroll();});
+resize();readScroll();
+
+/* ---------------- поворот узла на цель ---------------- */
+function aim(n,target,maxYaw,maxPitch,alpha){
+  const t=M4.xform(M4.invert(n.par.world),target);
+  const dx=t[0]-n.p[0],dy=t[1]-n.p[1],dz=t[2]-n.p[2];
+  const yaw=clamp(Math.atan2(dx,dz),-maxYaw,maxYaw);
+  const pitch=clamp(-Math.atan2(dy,Math.hypot(dx,dz)),-maxPitch,maxPitch);
+  n.r[1]=lerp(n.r[1],yaw,alpha);
+  n.r[0]=lerp(n.r[0],pitch,alpha);
+}
+
+/* ---------------- цикл ---------------- */
+cv.addEventListener('webglcontextlost',e=>{
+  // на мобильных система может отобрать контекст: прячем холст, сайт продолжает работать
+  e.preventDefault();cv.style.display='none';
+  document.documentElement.classList.add('nogl');
+});
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);
+gl.clearColor(.027,.027,.039,1);
+let prev=performance.now(),blink=0,nextBlink=2600;
+const eye=[0,2,9],tgt=[0,2,0];
+
+function frame(now){
+  const dt=Math.min((now-prev)/1000,.05);prev=now;
+  const S=r=>1-Math.exp(-r*dt);          // сглаживание, независимое от FPS
+
+  if(!ms.moved){ms.tx=Math.sin(now/2400)*.6;ms.ty=Math.sin(now/3300)*.35;}
+  ms.x=lerp(ms.x,ms.tx,S(11));ms.y=lerp(ms.y,ms.ty,S(11));
+  sp=lerp(sp,st,S(6));
+
+  /* --- камера --- */
+  const f=sp*(N-1), i=Math.min(Math.floor(f),N-2), u=smooth(f-i);
+  const a=SHOTS[i],b=SHOTS[i+1];
+  const az=lerp(a.az,b.az,u), el=lerp(a.el,b.el,u),
+        pan=narrow?0:lerp(a.pan,b.pan,u);
+  // на узком экране отодвигаем камеру и поднимаем робота над текстом
+  const di=lerp(a.dist,b.dist,u)*(narrow?1.42:1),
+        ty=lerp(a.ty,b.ty,u)-(narrow?0.95:0);
+  tgt[0]=pan; tgt[1]=ty; tgt[2]=0;
+  eye[0]=pan+Math.sin(az)*Math.cos(el)*di + ms.x*.30;
+  eye[1]=ty +Math.sin(el)*di             + ms.y*.22;
+  eye[2]=    Math.cos(az)*Math.cos(el)*di;
+
+  const V=M4.lookAt(eye,tgt,[0,1,0]);
+  // базис камеры из матрицы вида
+  const rt=[V[0],V[4],V[8]], upv=[V[1],V[5],V[9]];
+
+  /* --- точка, на которую смотрит робот: курсор, вынесенный в мир --- */
+  const kx=4.2, ky=3.0;
+  const look=[
+    eye[0]+rt[0]*ms.x*kx+upv[0]*ms.y*ky,
+    eye[1]+rt[1]*ms.x*kx+upv[1]*ms.y*ky,
+    eye[2]+rt[2]*ms.x*kx+upv[2]*ms.y*ky
+  ];
+
+  world(root,null);                       // обновляем матрицы перед наведением
+  aim(torso,look,0.40,0.15,S(2.6));       // корпус — медленно и в узком диапазоне
+  aim(head ,look,0.95,0.50,S(9.0));       // голова — быстро и широко
+  torso.p[1]=0.86+Math.sin(now/1500)*.013;
+  head.r[2]=lerp(head.r[2],-ms.x*.06,S(4));
+  eL.p[0]=-0.195+ms.x*.028; eR.p[0]=0.195+ms.x*.028;
+  eL.p[1]=eR.p[1]=HY+0.02+ms.y*.018;
+
+  if(now>nextBlink){blink=1;nextBlink=now+2000+Math.random()*3800;}
+  blink=Math.max(0,blink-dt*7.5);
+  const k=Math.max(1-Math.sin(Math.min(blink,1)*Math.PI)*.94,.06);
+  eL.s[1]=eR.s[1]=k;
+
+  world(root,null);                       // финальный пересчёт
+
+  /* --- панели: выезжают слева/справа --- */
+  for(const p of panels){
+    const d=Math.abs(f-p.i);
+    const v=clamp(1-d*1.45,0,1), e=ease(v);
+    if(Math.abs(v-p.vis)>0.002){
+      p.vis=v;
+      const off=(1-e)*110*p.side;
+      p.el.style.opacity=e;
+      p.el.style.transform=narrow
+        ? `translate3d(${off*.6}px,0,0)`
+        : `translate3d(${off}px,-50%,0)`;
+      p.el.style.pointerEvents=v>.6?'auto':'none';
+      p.el.style.filter=`blur(${(1-e)*5}px)`;
+    }
+  }
+  const sec=Math.round(f);
+  if(sec!==cur){cur=sec;railItems.forEach((el,n)=>el.classList.toggle('on',n===sec));}
+  bar.style.width=(sp*100)+'%';
+
+  /* --- рендер --- */
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U.uP,false,M4.perspective(34*Math.PI/180,W/Hh,.1,100));
+  gl.uniformMatrix4fv(U.uV,false,V);
+  gl.uniform3fv(U.uCam,new Float32Array(eye));
+
+  const op=[],add=[],al=[];
+  (function walk(n){for(const d of n.d){ (d.m.add?add:(d.m.mode===3?al:op)).push([n,d]); }
+                    for(const c of n.ch)walk(c);})(root);
+
+  const draw=([n,d])=>{const m=d.m;
+    gl.uniformMatrix4fv(U.uM,false,n.world);
+    gl.uniformMatrix3fv(U.uN,false,M4.nrm(n.world));
+    gl.uniform3fv(U.uColor,new Float32Array(m.c));
+    gl.uniform3fv(U.uEmis,new Float32Array(m.e||[0,0,0]));
+    gl.uniform1f(U.uSpec,m.spec);gl.uniform1f(U.uShine,m.shine);
+    gl.uniform1f(U.uMode,m.mode);gl.uniform1f(U.uAlpha,m.a);gl.uniform1f(U.uFres,m.fres);
+    gl.bindBuffer(gl.ARRAY_BUFFER,d.b.vb);
+    gl.enableVertexAttribArray(A.p);gl.vertexAttribPointer(A.p,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER,d.b.nb);
+    gl.enableVertexAttribArray(A.n);gl.vertexAttribPointer(A.n,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,d.b.ib);
+    gl.drawElements(gl.TRIANGLES,d.b.n,gl.UNSIGNED_SHORT,0);
+  };
+
+  gl.disable(gl.BLEND);gl.depthMask(true);gl.enable(gl.CULL_FACE);
+  op.forEach(draw);
+  gl.disable(gl.CULL_FACE);gl.depthMask(false);gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); al.forEach(draw);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE);                 add.forEach(draw);
+  gl.depthMask(true);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
